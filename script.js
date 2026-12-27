@@ -4,17 +4,30 @@ const LANG_LIST = [
     { code: "en", name: "English" },
     { code: "hi", name: "हिंदी" },
     { code: "pa", name: "ਪੰਜਾਬੀ" },
+    { code: "mr", name: "मराठी" },
+    { code: "gu", name: "ગુજરાતી" },
+    { code: "ta", name: "தமிழ்" },
+    { code: "te", name: "తెలుగు" },
+    { code: "bn", name: "বাংলা" },
+    { code: "ur", name: "اردو" },
     { code: "es", name: "Español" },
     { code: "fr", name: "Français" },
     { code: "de", name: "Deutsch" },
-    { code: "ja", name: "日本語" }
+    { code: "it", name: "Italiano" },
+    { code: "pt", name: "Português" },
+    { code: "ru", name: "Русский" },
+    { code: "tr", name: "Türkçe" },
+    { code: "ar", name: "العربية" },
+    { code: "zh-CN", name: "中文" },
+    { code: "ja", name: "日本語" },
+    { code: "ko", name: "한국어" }
 ];
 
 let data = null;
 let currentLang = localStorage.getItem("vanta_lang") || "en";
+let translating = false;
 const translationCache = new Map();
 
-// Admin iframe live preview hook — defined immediately so admin can push data anytime
 window.renderWithData = function (newData) {
     data = newData;
     if (!data.translations) data.translations = {};
@@ -261,14 +274,24 @@ async function apiTranslate(text, targetLang) {
     if (targetLang === "en") return text;
     const key = targetLang + "::" + text;
     if (translationCache.has(key)) return translationCache.get(key);
+
+    const lsKey = "vanta_tr_" + targetLang + "_" + text;
+    const cached = localStorage.getItem(lsKey);
+    if (cached) {
+        translationCache.set(key, cached);
+        return cached;
+    }
+
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|${targetLang}`;
     try {
         const r = await fetch(url);
         const j = await r.json();
         const tr = j?.responseData?.translatedText || text;
         translationCache.set(key, tr);
+        localStorage.setItem(lsKey, tr);
         return tr;
-    } catch {
+    } catch (e) {
+        console.warn("Translation error:", e);
         return text;
     }
 }
@@ -277,11 +300,15 @@ async function translateAndRender(lang) {
     currentLang = lang;
     localStorage.setItem("vanta_lang", lang);
     document.documentElement.lang = lang;
+    updateLangButtonLabel();
 
     if (lang === "en") {
         renderAll();
         return;
     }
+
+    if (translating) return;
+    translating = true;
 
     if (!data.translations) data.translations = {};
     if (!data.translations[lang]) data.translations[lang] = {};
@@ -291,20 +318,77 @@ async function translateAndRender(lang) {
     const missing = strings.filter(s => !store[s]);
 
     if (missing.length) {
-        for (const s of missing) {
-            store[s] = await apiTranslate(s, lang);
+        const originalApp = document.getElementById("app").innerHTML;
+        document.getElementById("app").style.opacity = "0.5";
+        for (let i = 0; i < missing.length; i += 4) {
+            const chunk = missing.slice(i, i + 4);
+            const results = await Promise.all(chunk.map(s => apiTranslate(s, lang)));
+            chunk.forEach((s, idx) => { store[s] = results[idx]; });
         }
+        document.getElementById("app").style.opacity = "";
     }
+    translating = false;
     renderAll();
 }
 
-function initLanguageSelect() {
-    const sel = document.getElementById("lang-select");
-    if (!sel) return;
-    sel.innerHTML = LANG_LIST.map(l =>
-        `<option value="${l.code}" ${l.code === currentLang ? "selected" : ""}>${l.name}</option>`
-    ).join("");
-    sel.addEventListener("change", () => translateAndRender(sel.value));
+function updateLangButtonLabel() {
+    const cur = LANG_LIST.find(l => l.code === currentLang) || LANG_LIST[0];
+    const label = document.getElementById("lang-current");
+    if (label) label.textContent = cur.name;
+}
+
+function initLanguagePicker() {
+    const btn = document.getElementById("lang-btn");
+    const menu = document.getElementById("lang-menu");
+    const search = document.getElementById("lang-search");
+    const list = document.getElementById("lang-list");
+
+    if (!btn || !menu || !list) return;
+
+    updateLangButtonLabel();
+
+    function renderList(filter = "") {
+        const q = filter.trim().toLowerCase();
+        const filtered = LANG_LIST.filter(l =>
+            l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q)
+        );
+        list.innerHTML = filtered.length
+            ? filtered.map(l =>
+                `<button type="button" class="lang-item${l.code === currentLang ? " active" : ""}" data-code="${l.code}">${l.name}<span class="lang-code">${l.code}</span></button>`
+              ).join("")
+            : `<div class="lang-empty">No language found</div>`;
+    }
+
+    renderList();
+
+    btn.addEventListener("click", () => {
+        const open = !menu.hidden;
+        menu.hidden = open;
+        btn.setAttribute("aria-expanded", String(!open));
+        if (!open) {
+            search.value = "";
+            renderList();
+            setTimeout(() => search.focus(), 20);
+        }
+    });
+
+    search.addEventListener("input", () => renderList(search.value));
+
+    list.addEventListener("click", e => {
+        const item = e.target.closest(".lang-item");
+        if (!item) return;
+        const code = item.dataset.code;
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        translateAndRender(code);
+    });
+
+    document.addEventListener("click", e => {
+        if (!document.getElementById("lang-picker")?.contains(e.target)) {
+            menu.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+        }
+    });
 }
 
 // ---- Background crossfade ----
@@ -335,7 +419,7 @@ function initBackground() {
 (async function boot() {
     try {
         await loadData();
-        initLanguageSelect();
+        initLanguagePicker();
         initMobileNav();
         if (currentLang !== "en") {
             await translateAndRender(currentLang);
