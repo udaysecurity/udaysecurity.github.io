@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "title": "Uday Sharma | Computer Science Student",
+    "description": "Uday Sharma, Computer Science student at Himachal Pradesh University, exploring software development and cybersecurity.",
+    "year": "auto"
+  },
+  "hero": {
+    "eyebrow": "B.Tech CSE · Himachal Pradesh University",
+    "name": "Uday Sharma ",
+    "lead": "I build small web apps and learn how systems break, through networking, Linux and security practice.",
+    "photo": "profile.webp",
+    "location": "Himachal, IN",
+    "buttons": [
+      {
+        "label": "About me",
+        "href": "#about",
+        "style": "primary",
+        "external": false
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/uday-sharma-cse",
+        "style": "plain",
+        "external": true
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/udaysecurity",
+        "style": "plain",
+        "external": true
+      },
+      {
+        "label": "Email",
+        "href": "mailto:udaysharmaworkplace@gmail.com",
+        "style": "plain",
+        "external": false
+      },
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/919805605356",
+        "style": "plain",
+        "external": true
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "about",
+      "number": "01",
+      "title": "About",
+      "type": "two-col",
+      "left": [
+        "I'm a Computer Science and Engineering student at Himachal Pradesh University, India. I like understanding how software works and building useful things with it.",
+        "Right now I'm strengthening my foundations in C++, Python, Linux and computer networking, while exploring web development and reverse engineering."
+      ],
+      "right": [
+        "For security practice I use a Kali Linux lab in VirtualBox, with Nmap and Wireshark, and legal practice environments. I'm also learning the OWASP Top 10.",
+        "Alongside technical work, I bring spreadsheet organization and content writing — drafting awareness articles, campaign copy, and clear documentation."
+      ]
+    },
+    {
+      "id": "skills",
+      "number": "02",
+      "title": "Skills I'm building",
+      "type": "rows",
+      "note": "These are areas I'm learning, not a claim of professional mastery.",
+      "rows": [
+        {
+          "label": "Programming",
+          "value": "C++ · Python · HTML · CSS · JavaScript"
+        },
+        {
+          "label": "Security",
+          "value": "Linux · Nmap · Wireshark · OWASP Top 10"
+        },
+        {
+          "label": "Systems and networking",
+          "value": "Kali Linux · VirtualBox · Networking"
+        },
+        {
+          "label": "Tools",
+          "value": "VS Code · Git · GitHub"
+        },
+        {
+          "label": "Office and productivity",
+          "value": "Microsoft Excel · Google Sheets · Docs"
+        },
+        {
+          "label": "Writing and communication",
+          "value": "Content writing · Awareness articles · Campaign copy"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "number": "03",
+      "title": "Education",
+      "type": "edu-rows",
+      "rows": [
+        {
+          "logo": "assets/hpu.png",
+          "logo_alt": "Himachal Pradesh University logo",
+          "mark": "Himachal Pradesh University",
+          "title": "Bachelor of Technology, Computer Science and Engineering",
+          "subtitle": "Himachal Pradesh University",
+          "meta": "2024 – 2028"
+        },
+        {
+          "logo": "assets/hp-board.png",
+          "logo_alt": "Himachal Pradesh Board of School Education logo",
+          "mark": "HP Board",
+          "title": "Senior Secondary (Class 12)",
+          "subtitle": "Himachal Pradesh Board of School Education",
+          "meta": "77.8% · 2024"
+        },
+        {
+          "logo": "assets/cbse.png",
+          "logo_alt": "Central Board of Secondary Education logo",
+          "mark": "CBSE",
+          "title": "Secondary School (Class 10)",
+          "subtitle": "Central Board of Secondary Education",
+          "meta": "83.6% · 2024"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "number": "04",
+      "title": "Experience",
+      "type": "edu-rows",
+      "rows": [
+        {
+          "logo": "assets/inamigos.png",
+          "logo_alt": "InAmigos Foundation logo",
+          "mark": "InAmigos",
+          "title": "Copywriting & Content Writing Intern, InAmigos Foundation",
+          "subtitle": "Two-week remote internship focused on animal welfare, volunteer outreach, and CSR partnership writing.",
+          "meta": "Feb 2026 · 2 weeks",
+          "tasks": [
+            {
+              "label": "Task 1 — Awareness article: feeding animals & compassion",
+              "href": "assets/inamigos-tasks/task-1.pdf"
+            },
+            {
+              "label": "Task 2 — Animal protection & Project JEEV article",
+              "href": "assets/inamigos-tasks/task-2.pdf"
+            },
+            {
+              "label": "Task 3 — Volunteer recruitment copy & campaign headlines",
+              "href": "assets/inamigos-tasks/task-3.pdf"
+            },
+            {
+              "label": "Task 4 — Project JEEV social media post & engagement",
+              "href": "assets/inamigos-tasks/task-4.pdf"
+            },
+            {
+              "label": "Task 5 — CSR partnership pitch: animal welfare",
+              "href": "assets/inamigos-tasks/task-5.pdf"
+            }
+          ],
+          "cert": {
+            "pdf": "assets/cert-inamigos.pdf",
+            "thumb": "assets/cert-inamigos.png",
+            "label": "View certificate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "certifications",
+      "number": "05",
+      "title": "Certifications",
+      "type": "cert-rows",
+      "rows": [
+        {
+          "logo": "assets/cert-cyber-security.png",
+          "logo_alt": "Cyber Security with AI Training certificate preview",
+          "pdf": "assets/cert-cyber-security.pdf",
+          "mark": "Internshala",
+          "title": "Cyber Security With AI Training",
+          "subtitle": "Internshala Trainings · IITM Pravartak · 8 weeks · Top Performer",
+          "description": "Covered information security basics, computer networking, web development, OWASP Top 10 VAPT, automated VAPT, and vulnerability documentation and reporting.",
+          "meta": "Issued 25 Mar 2026 · Cert no. a68utnf4ux4",
+          "buttons": [
+            {
+              "label": "View certificate",
+              "href": "assets/cert-cyber-security.pdf",
+              "external": true
+            },
+            {
+              "label": "Verify",
+              "href": "https://trainings.internshala.com/verify_certificate",
+              "external": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Open to learning opportunities and collaboration.",
+    "buttons": [
+      {
+        "label": "udaysharmaworkplace@gmail.com",
+        "href": "mailto:udaysharmaworkplace@gmail.com",
+        "style": "primary",
+        "external": false
+      },
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/919805605356",
+        "style": "plain",
+        "external": true
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/uday-sharma-cse",
+        "style": "plain",
+        "external": true
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/udaysecurity",
+        "style": "plain",
+        "external": true
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/udaysecurity"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/uday-sharma-cse"
+      }
+    ]
+  },
+  "resume": "Uday_Sharma_Resume.pdf",
+  "nav": [
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Skills",
+      "href": "#skills"
+    },
+    {
+      "label": "Education",
+      "href": "#education"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "Certifications",
+      "href": "#certifications"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "translations": {}
+}
