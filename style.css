@@ -49,7 +49,7 @@ body::before {
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
 }
 
 .nav-resume {
@@ -78,6 +78,20 @@ body::before {
         height: 2px;
         margin: 4px 0;
         background: var(--ink);
+    }
+
+.lang-select {
+    font: 500 13px var(--mono);
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+    .lang-select:hover {
+        border-color: var(--ink);
     }
 
 .hero-band {
@@ -365,7 +379,7 @@ footer {
     }
 
     .nav-right {
-        gap: 12px;
+        gap: 10px;
     }
 
     .menu-toggle {

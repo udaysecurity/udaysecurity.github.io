@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Uday Sharma, Computer Science student at Himachal Pradesh University, exploring software development and cybersecurity.">
-    <title>Uday Sharma | Computer Science Student</title>
+    <meta name="description" id="meta-desc" content="Uday Sharma, Computer Science student at Himachal Pradesh University, exploring software development and cybersecurity.">
+    <title id="meta-title">Uday Sharma | Computer Science Student</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d1117'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' text-anchor='middle' fill='white'%3Eud%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="base.css">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="script.js?v=3" defer></script>
 </head>
 <body>
 
@@ -22,202 +22,19 @@
         <div class="wrap">
             <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
             <div class="nav-right">
-                <nav class="nav-links" id="nav-links">
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#education">Education</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#certifications">Certifications</a>
-                    <a href="#contact">Contact</a>
-                </nav>
-                <a class="btn nav-resume" href="Uday_Sharma_Resume.pdf" download>Resume</a>
+                <nav class="nav-links" id="nav-links"></nav>
+                <select class="lang-select" id="lang-select" aria-label="Language"></select>
+                <a class="btn nav-resume" id="resume-link" href="#" download>Resume</a>
             </div>
         </div>
     </header>
 
-    <main>
-        <div class="hero-band" id="home">
-            <div class="wrap hero">
-                <div>
-                    <p class="mono muted">B.Tech CSE · Himachal Pradesh University</p>
-                    <h1>Uday Sharma</h1>
-                    <p class="lead">I build small web apps and learn how systems break, through networking, Linux and security practice.</p>
-                    <div class="actions">
-                        <a class="btn" href="#about">About me</a>
-                        <a class="btn plain" href="https://www.linkedin.com/in/uday-sharma-cse" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a class="btn plain" href="https://github.com/udaysecurity" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a class="btn plain" href="mailto:udaysharmaworkplace@gmail.com">Email</a>
-                        <a class="btn plain" href="https://wa.me/919805605356" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                </div>
-                <figure class="photo">
-                    <div class="crop"><img src="profile.webp" alt="Uday Sharma"></div>
-                    <figcaption class="mono muted"><span>Uday Sharma</span><span>Himachal, IN</span></figcaption>
-                </figure>
-            </div>
-        </div>
-
-        <section class="block" id="about">
-            <div class="wrap">
-                <div class="head"><span class="mono">01</span><h2>About</h2></div>
-                <div class="two">
-                    <div>
-                        <p>I'm a Computer Science and Engineering student at Himachal Pradesh University, India. I like understanding how software works and building useful things with it.</p>
-                        <p>Right now I'm strengthening my foundations in C++, Python, Linux and computer networking, while exploring web development and reverse engineering.</p>
-                    </div>
-                    <div>
-                        <p>For security practice I use a Kali Linux lab in VirtualBox, with Nmap and Wireshark, and legal practice environments. I'm also learning the OWASP Top 10.</p>
-                        <p>Alongside technical work, I bring spreadsheet organization and content writing — drafting awareness articles, campaign copy, and clear documentation.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="skills">
-            <div class="wrap">
-                <div class="head"><span class="mono">02</span><h2>Skills I'm building</h2></div>
-                <div class="rows">
-                    <div><h3>Programming</h3><p class="mono">C++ · Python · HTML · CSS · JavaScript</p></div>
-                    <div><h3>Security</h3><p class="mono">Linux · Nmap · Wireshark · OWASP Top 10</p></div>
-                    <div><h3>Systems and networking</h3><p class="mono">Kali Linux · VirtualBox · Networking</p></div>
-                    <div><h3>Tools</h3><p class="mono">VS Code · Git · GitHub</p></div>
-                    <div><h3>Office and productivity</h3><p class="mono">Microsoft Excel · Google Sheets · Docs</p></div>
-                    <div><h3>Writing and communication</h3><p class="mono">Content writing · Awareness articles · Campaign copy</p></div>
-                </div>
-                <p class="note muted">These are areas I'm learning, not a claim of professional mastery.</p>
-            </div>
-        </section>
-
-        <section class="block" id="education">
-            <div class="wrap">
-                <div class="head"><span class="mono">03</span><h2>Education</h2></div>
-                <div class="rows edu-rows">
-                    <div>
-                        <div class="edu-mark">
-                            <img class="edu-logo" src="assets/hpu.png" alt="Himachal Pradesh University logo" width="40" height="40">
-                            <span class="mono muted">Himachal Pradesh University</span>
-                        </div>
-                        <div>
-                            <h3>Bachelor of Technology, Computer Science and Engineering</h3>
-                            <p class="muted">Himachal Pradesh University</p>
-                            <p class="mono muted edu-meta">2024 – 2028</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="edu-mark">
-                            <img class="edu-logo" src="assets/hp-board.png" alt="Himachal Pradesh Board of School Education logo" width="40" height="40">
-                            <span class="mono muted">HP Board</span>
-                        </div>
-                        <div>
-                            <h3>Senior Secondary (Class 12)</h3>
-                            <p class="muted">Himachal Pradesh Board of School Education</p>
-                            <p class="mono muted edu-meta">77.8% · 2024</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="edu-mark">
-                            <img class="edu-logo" src="assets/cbse.png" alt="Central Board of Secondary Education logo" width="40" height="40">
-                            <span class="mono muted">CBSE</span>
-                        </div>
-                        <div>
-                            <h3>Secondary School (Class 10)</h3>
-                            <p class="muted">Central Board of Secondary Education</p>
-                            <p class="mono muted edu-meta">83.6% · 2024</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="experience">
-            <div class="wrap">
-                <div class="head"><span class="mono">04</span><h2>Experience</h2></div>
-                <div class="rows edu-rows">
-                    <div>
-                        <div class="edu-mark">
-                            <img class="edu-logo" src="assets/inamigos.png" alt="InAmigos Foundation logo" width="40" height="40">
-                            <span class="mono muted">InAmigos</span>
-                        </div>
-                        <div>
-                            <h3>Copywriting &amp; Content Writing Intern, InAmigos Foundation</h3>
-                            <p class="muted">Two-week remote internship focused on animal welfare, volunteer outreach, and CSR partnership writing.</p>
-                            <p class="mono muted edu-meta">Feb 2026 · 2 weeks</p>
-
-                            <button class="task-toggle" type="button" aria-expanded="false" aria-controls="task-panel">
-                                Tasks (5) <span class="chev">▾</span>
-                            </button>
-                            <div class="task-panel" id="task-panel" hidden>
-                                <ul class="task-items">
-                                    <li><a href="assets/inamigos-tasks/task-1.pdf" target="_blank" rel="noopener noreferrer">Task 1 — Awareness article: feeding animals &amp; compassion</a></li>
-                                    <li><a href="assets/inamigos-tasks/task-2.pdf" target="_blank" rel="noopener noreferrer">Task 2 — Animal protection &amp; Project JEEV article</a></li>
-                                    <li><a href="assets/inamigos-tasks/task-3.pdf" target="_blank" rel="noopener noreferrer">Task 3 — Volunteer recruitment copy &amp; campaign headlines</a></li>
-                                    <li><a href="assets/inamigos-tasks/task-4.pdf" target="_blank" rel="noopener noreferrer">Task 4 — Project JEEV social media post &amp; engagement</a></li>
-                                    <li><a href="assets/inamigos-tasks/task-5.pdf" target="_blank" rel="noopener noreferrer">Task 5 — CSR partnership pitch: animal welfare</a></li>
-                                </ul>
-                            </div>
-
-                            <div class="exp-cert">
-                                <a class="cert-thumb" href="assets/cert-inamigos.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open InAmigos Foundation internship certificate">
-                                    <img src="assets/cert-inamigos.png" alt="InAmigos Foundation internship certificate preview" width="80" height="56">
-                                </a>
-                                <div class="cert-actions">
-                                    <a class="btn plain" href="assets/cert-inamigos.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block" id="certifications">
-            <div class="wrap">
-                <div class="head"><span class="mono">05</span><h2>Certifications</h2></div>
-                <div class="rows cert-rows">
-                    <div>
-                        <div class="cert-mark">
-                            <a class="cert-thumb" href="assets/cert-cyber-security.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Cyber Security with AI Training certificate">
-                                <img src="assets/cert-cyber-security.png" alt="Cyber Security with AI Training certificate preview" width="80" height="56">
-                            </a>
-                            <span class="mono muted">Internshala</span>
-                        </div>
-                        <div>
-                            <h3>Cyber Security With AI Training</h3>
-                            <p class="muted">Internshala Trainings · IITM Pravartak · 8 weeks · Top Performer</p>
-                            <p class="muted">Covered information security basics, computer networking, web development, OWASP Top 10 VAPT, automated VAPT, and vulnerability documentation and reporting.</p>
-                            <p class="mono muted edu-meta">Issued 25 Mar 2026 · Cert no. a68utnf4ux4</p>
-                            <div class="actions cert-actions">
-                                <a class="btn plain" href="assets/cert-cyber-security.pdf" target="_blank" rel="noopener noreferrer">View certificate</a>
-                                <a class="btn plain" href="https://trainings.internshala.com/verify_certificate" target="_blank" rel="noopener noreferrer">Verify</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="block contact" id="contact">
-            <div class="wrap">
-                <h2>Get in touch</h2>
-                <p class="muted">Open to learning opportunities and collaboration.</p>
-                <div class="actions">
-                    <a class="btn" href="mailto:udaysharmaworkplace@gmail.com">udaysharmaworkplace@gmail.com</a>
-                    <a class="btn plain" href="https://wa.me/919805605356" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <a class="btn plain" href="https://www.linkedin.com/in/uday-sharma-cse" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a class="btn plain" href="https://github.com/udaysecurity" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-            </div>
-        </section>
-    </main>
+    <main id="app"></main>
 
     <footer>
         <div class="wrap mono">
             <span>© <span id="year"></span> Uday Sharma</span>
-            <span class="foot-links">
-                <a href="https://github.com/udaysecurity" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://www.linkedin.com/in/uday-sharma-cse" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="#home">Back to top</a>
-            </span>
+            <span class="foot-links" id="foot-links"></span>
         </div>
     </footer>
 </body>
