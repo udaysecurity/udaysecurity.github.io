@@ -1,0 +1,35 @@
+/* App screens. Shared colours, fonts and buttons are in ../base.css */
+body { background: var(--soft); }
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 12px; }
+.top h1 { font-size: 18px; }
+main.wrap { padding-block: 24px 48px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.panel h2 { font-size: 15px; margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.stats .big { font: 500 30px var(--mono); letter-spacing: -1px; }
+.layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+.stack { display: grid; gap: 16px; min-width: 0; }
+form { display: flex; flex-wrap: wrap; gap: 8px; }
+input, select, textarea { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; min-width: 0; }
+input, select { flex: 1 1 110px; }
+textarea { width: 100%; min-height: 120px; resize: vertical; }
+ul { list-style: none; }
+li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+ul:not(:empty) { margin-top: 14px; }
+.grow { flex: 1; min-width: 0; }
+.small { font-size: 13px; }
+.icon { font: 500 13px 'Plex', system-ui, sans-serif; border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.icon:hover { border-color: var(--ink); color: var(--ink); }
+.bar { position: relative; height: 6px; background: #eaeef2; border-radius: 6px; margin: 6px 0; }
+.bar div { height: 100%; border-radius: 6px; background: var(--blue); }
+.bar div.over { background: var(--red); }
+.bar div.good { background: var(--green); }
+.over { color: var(--red); }
+.good { color: var(--green); }
+.done { text-decoration: line-through; color: var(--muted); }
+li input[type=checkbox] { flex: none; width: 17px; height: 17px; accent-color: var(--blue); }
+.timer { font: 500 64px/1.2 var(--mono); letter-spacing: -2px; margin: 8px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 800px) { .layout, .stats { grid-template-columns: 1fr; } }
