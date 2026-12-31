@@ -1,6 +1,6 @@
 # udaysecurity.github.io
 
-Personal portfolio and security lab log for Uday Sharma — B.Tech CSE at Himachal Pradesh University.
+Personal portfolio and security lab log for Uday Sharma -- B.Tech CSE at Himachal Pradesh University.
 
 **Live site:** https://udaysecurity.github.io
 
