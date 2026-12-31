@@ -10,6 +10,7 @@ A static portfolio built with HTML, CSS, and vanilla JavaScript. It covers:
 
 - Background and education
 - Skills in progress (C++, Python, Linux, networking, security)
+- Projects
 - Lab practice (Kali Linux, VirtualBox, Nmap, Wireshark, OWASP Top 10)
 - Resume and contact links
 
