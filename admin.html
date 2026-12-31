@@ -1,0 +1,555 @@
+<!-- language: html, file: admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Portfolio CMS</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+        }
+
+        .gate {
+            max-width: 420px;
+            margin: 120px auto;
+            border: 1px solid var(--line);
+            padding: 28px;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0,0,0,.06);
+        }
+
+            .gate input {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                margin: 14px 0;
+                font: inherit;
+            }
+
+        .admin-shell {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .admin-left {
+            background: #fff;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .admin-bar {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #fff;
+        }
+
+        .admin-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .admin-right {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: #e5e7eb;
+        }
+
+        .preview-bar {
+            padding: 8px 16px;
+            background: #0d1117;
+            color: #fff;
+            font: 500 12px var(--mono);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-frame {
+            flex: 1;
+            width: 100%;
+            border: 0;
+            background: #fff;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 14px;
+            background: #fff;
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+            .panel-head h3 {
+                font-size: 14px;
+                margin: 0;
+            }
+
+        .field {
+            display: grid;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+            .field label {
+                font-size: 11px;
+                font-family: var(--mono);
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: .04em;
+            }
+
+            .field input, .field textarea, .field select {
+                padding: 7px 9px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                font: inherit;
+                width: 100%;
+                font-size: 13px;
+            }
+
+            .field textarea {
+                min-height: 58px;
+            }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: #fff;
+            color: var(--red);
+            border: 1px solid var(--red);
+        }
+
+            .btn-danger:hover {
+                background: var(--red);
+                color: #fff;
+            }
+
+        .btn-ok {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .status {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .row-box {
+            border: 1px dashed var(--line);
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: var(--soft);
+        }
+
+        @media (max-width: 900px) {
+            .admin-shell {
+                grid-template-columns: 1fr;
+                height: auto;
+                overflow: auto;
+            }
+
+            .admin-left, .admin-right {
+                height: auto;
+            }
+
+            .preview-frame {
+                height: 70vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gate" id="gate">
+        <h2>Admin access</h2>
+        <p class="muted">Enter password to open the visual editor.</p>
+        <input type="password" id="pass" placeholder="Password" autocomplete="current-password">
+        <button class="btn" id="gate-btn">Unlock</button>
+        <p class="mono" id="gate-msg" style="margin-top:10px;color:var(--red)"></p>
+    </div>
+
+    <div class="admin-shell hidden" id="editor">
+        <div class="admin-left">
+            <div class="admin-bar">
+                <button class="btn btn-sm btn-ok" id="save-local-btn">Save data.json</button>
+                <button class="btn btn-sm" id="push-live-btn">Push live</button>
+                <button class="btn plain btn-sm" id="add-section-btn">+ Section</button>
+                <span class="status" id="status-msg">Ready</span>
+            </div>
+            <div class="admin-bar" style="background:var(--soft)">
+                <input type="password" id="gh-token" placeholder="GitHub token (saved once for 1-click live push)" style="flex:1;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:11px var(--mono)">
+            </div>
+            <div class="admin-scroll" id="form-root"></div>
+        </div>
+        <div class="admin-right">
+            <div class="preview-bar">
+                <span>Live preview — updates as you type</span>
+                <a href="index.html" target="_blank" style="color:#7cc4ff">Open full site ↗</a>
+            </div>
+            <iframe class="preview-frame" id="preview-frame" src="index.html?v=3"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_HASH = "fb8a2223edce4d501cd5329ead17209f7f3ff6076768a0876fcacd889f1f7482";
+
+        async function sha256(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        let siteData = null;
+        let refreshTimer = null;
+        let fileHandle = null;
+
+        function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function setStatus(msg) {
+        document.getElementById("status-msg").textContent = msg;
+        }
+
+        function schedulePreview() {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+        const frame = document.getElementById("preview-frame");
+        try {
+        if (frame.contentWindow && typeof frame.contentWindow.renderWithData === "function") {
+        frame.contentWindow.renderWithData(JSON.parse(JSON.stringify(siteData)));
+        } else {
+        frame.contentWindow.location.reload();
+        }
+        } catch {
+        frame.contentWindow.location.reload();
+        }
+        }, 150);
+        }
+
+        async function loadSiteData() {
+        const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+        siteData = await res.json();
+        renderForm();
+        schedulePreview();
+        }
+
+        function makeField(label, value, onChange, textarea = false) {
+        const wrap = document.createElement("div");
+        wrap.className = "field";
+        const lbl = document.createElement("label");
+        lbl.textContent = label;
+        const inp = textarea ? document.createElement("textarea") : document.createElement("input");
+        inp.value = value ?? "";
+        inp.addEventListener("input", () => {
+        onChange(inp.value);
+        schedulePreview();
+        });
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        return wrap;
+        }
+
+        function renderForm() {
+        const root = document.getElementById("form-root");
+        root.innerHTML = "";
+
+        const hero = document.createElement("div");
+        hero.className = "panel";
+        hero.innerHTML = `<div class="panel-head"><h3>Hero</h3></div>`;
+        hero.appendChild(makeField("Eyebrow", siteData.hero.eyebrow, v => siteData.hero.eyebrow = v));
+        hero.appendChild(makeField("Name", siteData.hero.name, v => siteData.hero.name = v));
+        hero.appendChild(makeField("Lead", siteData.hero.lead, v => siteData.hero.lead = v, true));
+        hero.appendChild(makeField("Photo path", siteData.hero.photo, v => siteData.hero.photo = v));
+        hero.appendChild(makeField("Location", siteData.hero.location, v => siteData.hero.location = v));
+
+        const heroBtnsBox = document.createElement("div");
+        heroBtnsBox.className = "row-box";
+        heroBtnsBox.innerHTML = `<label style="font:11px var(--mono);color:var(--muted)">Hero buttons</label>`;
+        (siteData.hero.buttons || []).forEach((b, i) => {
+        const row = document.createElement("div");
+        row.style.marginTop = "8px";
+        row.appendChild(makeField("Label", b.label, v => b.label = v));
+        row.appendChild(makeField("Link", b.href, v => b.href = v));
+        const rm = document.createElement("button");
+        rm.className = "btn btn-sm btn-danger";
+        rm.textContent = "Remove button";
+        rm.onclick = () => { siteData.hero.buttons.splice(i, 1); renderForm(); schedulePreview(); };
+        row.appendChild(rm);
+        heroBtnsBox.appendChild(row);
+        });
+        const addBtn = document.createElement("button");
+        addBtn.className = "btn plain btn-sm";
+        addBtn.style.marginTop = "8px";
+        addBtn.textContent = "+ Button";
+        addBtn.onclick = () => { siteData.hero.buttons.push({ label: "New", href: "#", style: "plain", external: false }); renderForm(); schedulePreview(); };
+        heroBtnsBox.appendChild(addBtn);
+        hero.appendChild(heroBtnsBox);
+        root.appendChild(hero);
+
+        (siteData.sections || []).forEach((sec, idx) => {
+        const panel = document.createElement("div");
+        panel.className = "panel";
+
+        const head = document.createElement("div");
+        head.className = "panel-head";
+        head.innerHTML = `<h3>Section ${idx + 1}: ${esc(sec.title)}</h3>`;
+        const del = document.createElement("button");
+        del.className = "btn btn-sm btn-danger";
+        del.textContent = "Delete";
+        del.onclick = () => { if (confirm("Delete section?")) { siteData.sections.splice(idx, 1); renderForm(); schedulePreview(); } };
+        head.appendChild(del);
+        panel.appendChild(head);
+
+        panel.appendChild(makeField("Number", sec.number, v => sec.number = v));
+        panel.appendChild(makeField("Title", sec.title, v => sec.title = v));
+        panel.appendChild(makeField("ID (anchor)", sec.id, v => sec.id = v));
+
+        const typeField = document.createElement("div");
+        typeField.className = "field";
+        typeField.innerHTML = `<label>Layout type</label><select><option value="two-col">two-col</option><option value="rows">rows</option><option value="edu-rows">edu-rows</option><option value="cert-rows">cert-rows</option></select>`;
+        const sel = typeField.querySelector("select");
+        sel.value = sec.type;
+        sel.onchange = () => { sec.type = sel.value; renderForm(); schedulePreview(); };
+        panel.appendChild(typeField);
+
+        if (sec.type === "two-col") {
+        ["left", "right"].forEach(side => {
+        const box = document.createElement("div");
+        box.className = "row-box";
+        box.innerHTML = `<label style="font:11px var(--mono);color:var(--muted)">${side} paragraphs</label>`;
+        (sec[side] || []).forEach((p, i) => {
+        const ta = makeField(`Paragraph ${i + 1}`, p, v => sec[side][i] = v, true);
+        const rm = document.createElement("button");
+        rm.className = "btn btn-sm btn-danger";
+        rm.textContent = "Remove paragraph";
+        rm.onclick = () => { sec[side].splice(i, 1); renderForm(); schedulePreview(); };
+        box.appendChild(ta);
+        box.appendChild(rm);
+        });
+        const add = document.createElement("button");
+        add.className = "btn plain btn-sm";
+        add.textContent = "+ Paragraph";
+        add.onclick = () => { sec[side] = sec[side] || []; sec[side].push("New paragraph"); renderForm(); schedulePreview(); };
+        box.appendChild(add);
+        panel.appendChild(box);
+        });
+        }
+
+        if (sec.type === "rows") {
+        const box = document.createElement("div");
+        box.className = "row-box";
+        (sec.rows || []).forEach((r, i) => {
+        const sub = document.createElement("div");
+        sub.style.borderBottom = "1px solid var(--line)";
+        sub.style.paddingBottom = "8px";
+        sub.style.marginBottom = "8px";
+        sub.appendChild(makeField(`Row ${i + 1} label`, r.label, v => r.label = v));
+        sub.appendChild(makeField(`Row ${i + 1} value`, r.value, v => r.value = v));
+        const rm = document.createElement("button");
+        rm.className = "btn btn-sm btn-danger";
+        rm.textContent = "Remove row";
+        rm.onclick = () => { sec.rows.splice(i, 1); renderForm(); schedulePreview(); };
+        sub.appendChild(rm);
+        box.appendChild(sub);
+        });
+        const add = document.createElement("button");
+        add.className = "btn plain btn-sm";
+        add.textContent = "+ Row";
+        add.onclick = () => { sec.rows = sec.rows || []; sec.rows.push({ label: "Category", value: "" }); renderForm(); schedulePreview(); };
+        box.appendChild(add);
+        panel.appendChild(box);
+        if (sec.note !== undefined) panel.appendChild(makeField("Note", sec.note, v => sec.note = v));
+        }
+
+        if (sec.type === "edu-rows" || sec.type === "cert-rows") {
+        const box = document.createElement("div");
+        box.className = "row-box";
+        (sec.rows || []).forEach((r, i) => {
+        const sub = document.createElement("div");
+        sub.style.borderBottom = "1px solid var(--line)";
+        sub.style.paddingBottom = "8px";
+        sub.style.marginBottom = "8px";
+        sub.innerHTML = `<label style="font:11px var(--mono);color:var(--muted)">Row ${i + 1}</label>`;
+        Object.keys(r).forEach(key => {
+        if (key === "tasks" || key === "cert" || key === "buttons") return;
+        sub.appendChild(makeField(key, r[key], v => r[key] = v, key === "description" || key === "subtitle"));
+        });
+        const rm = document.createElement("button");
+        rm.className = "btn btn-sm btn-danger";
+        rm.textContent = "Remove row";
+        rm.onclick = () => { sec.rows.splice(i, 1); renderForm(); schedulePreview(); };
+        sub.appendChild(rm);
+        box.appendChild(sub);
+        });
+        const add = document.createElement("button");
+        add.className = "btn plain btn-sm";
+        add.textContent = "+ Row";
+        add.onclick = () => {
+        sec.rows = sec.rows || [];
+        if (sec.type === "edu-rows") sec.rows.push({ logo: "", logo_alt: "", mark: "", title: "New item", subtitle: "", meta: "" });
+        else sec.rows.push({ logo: "", pdf: "", mark: "", title: "New cert", subtitle: "", description: "", meta: "", buttons: [] });
+        renderForm(); schedulePreview();
+        };
+        box.appendChild(add);
+        panel.appendChild(box);
+        }
+
+        root.appendChild(panel);
+        });
+
+        const contact = document.createElement("div");
+        contact.className = "panel";
+        contact.innerHTML = `<div class="panel-head"><h3>Contact &amp; Footer</h3></div>`;
+        contact.appendChild(makeField("Contact title", siteData.contact.title, v => siteData.contact.title = v));
+        contact.appendChild(makeField("Contact subtitle", siteData.contact.subtitle, v => siteData.contact.subtitle = v, true));
+        contact.appendChild(makeField("Resume PDF path", siteData.resume, v => siteData.resume = v));
+        root.appendChild(contact);
+        }
+
+        document.getElementById("save-local-btn").addEventListener("click", async () => {
+        const jsonText = JSON.stringify(siteData, null, 2);
+        try {
+        if ("showSaveFilePicker" in window) {
+        if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+        suggestedName: "data.json",
+        types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+        });
+        }
+        const writable = await fileHandle.createWritable();
+        await writable.write(new Blob([jsonText], { type: "application/json;charset=utf-8" }));
+        await writable.close();
+        setStatus("Saved directly to data.json");
+        updatePreviewFromMemory();
+        } else {
+        const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "data.json"; a.click();
+        URL.revokeObjectURL(url);
+        setStatus("Downloaded data.json");
+        }
+        } catch (err) {
+        if (err.name !== "AbortError") setStatus("Save failed: " + err.message);
+        }
+        });
+
+        function updatePreviewFromMemory() {
+        const frame = document.getElementById("preview-frame");
+        try {
+        if (frame.contentWindow && typeof frame.contentWindow.renderWithData === "function") {
+        frame.contentWindow.renderWithData(JSON.parse(JSON.stringify(siteData)));
+        }
+        } catch {}
+        }
+
+        document.getElementById("push-live-btn").addEventListener("click", async () => {
+        const tokenInput = document.getElementById("gh-token");
+        let token = tokenInput.value.trim() || localStorage.getItem("vanta_gh_token") || "";
+        if (!token) {
+        setStatus("Enter GitHub token once (saved in this browser)");
+        tokenInput.focus();
+        return;
+        }
+        localStorage.setItem("vanta_gh_token", token);
+        setStatus("Pushing to GitHub…");
+        try {
+        const owner = "udaysecurity";
+        const repo = "udaysecurity.github.io";
+        const path = "data.json";
+        const api = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+
+        const getRes = await fetch(api, { headers: { Authorization: `token ${token}` } });
+        const getJson = await getRes.json();
+        const sha = getJson.sha;
+
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
+
+        const putRes = await fetch(api, {
+        method: "PUT",
+        headers: { Authorization: `token ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Update site data via admin", content, sha })
+        });
+
+        if (putRes.ok) {
+        setStatus("Pushed live! Live site updates in ~60s.");
+        } else {
+        const err = await putRes.json();
+        setStatus("Push failed: " + (err.message || putRes.status));
+        }
+        } catch (e) {
+        setStatus("Push error: " + e.message);
+        }
+        });
+
+        document.getElementById("add-section-btn").addEventListener("click", () => {
+        const n = String((siteData.sections?.length || 0) + 1).padStart(2, "0");
+        siteData.sections.push({
+        id: "section-" + Date.now(),
+        number: n,
+        title: "New Section",
+        type: "rows",
+        rows: [{ label: "Item", value: "Value" }]
+        });
+        renderForm();
+        schedulePreview();
+        });
+
+        document.getElementById("gate-btn").addEventListener("click", async () => {
+        const pass = document.getElementById("pass").value;
+        const hash = await sha256(pass);
+        if (hash === DEFAULT_HASH) {
+        document.getElementById("gate").classList.add("hidden");
+        document.getElementById("editor").classList.remove("hidden");
+        const savedToken = localStorage.getItem("vanta_gh_token");
+        if (savedToken) document.getElementById("gh-token").value = savedToken;
+        await loadSiteData();
+        } else {
+        document.getElementById("gate-msg").textContent = "Incorrect password.";
+        }
+        });
+
+        document.getElementById("pass").addEventListener("keydown", e => {
+        if (e.key === "Enter") document.getElementById("gate-btn").click();
+        });
+    </script>
+</body>
+</html>
