@@ -34,12 +34,6 @@
         "href": "mailto:udaysharmaworkplace@gmail.com",
         "style": "plain",
         "external": false
-      },
-      {
-        "label": "WhatsApp",
-        "href": "https://wa.me/919805605356",
-        "style": "plain",
-        "external": true
       }
     ]
   },
@@ -207,12 +201,7 @@
         "style": "primary",
         "external": false
       },
-      {
-        "label": "WhatsApp",
-        "href": "https://wa.me/919805605356",
-        "style": "plain",
-        "external": true
-      },
+
       {
         "label": "LinkedIn",
         "href": "https://www.linkedin.com/in/uday-sharma-cse",
