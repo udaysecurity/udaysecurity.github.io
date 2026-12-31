@@ -118,8 +118,38 @@
       ]
     },
     {
-      "id": "experience",
+      "id": "projects",
       "number": "04",
+      "title": "Projects",
+      "type": "project-rows",
+      "rows": [
+        {
+          "logo": "assets/project-vulnscanner.png",
+          "logo_alt": "Vulnerability Scanner project preview",
+          "mark": "Python",
+          "title": "Vulnerability Scanner",
+          "subtitle": "Python · Flask · BeautifulSoup · OWASP Top 10",
+          "description": "A legal localhost web vulnerability scanner built alongside a deliberately vulnerable Flask lab target. Crawls pages, checks 5 security headers, probes forms for SQL injection and reflected XSS, and writes markdown + JSON reports. Tested against a dark login-page lab clone on 127.0.0.1:5000.",
+          "meta": "2026 · Python 3",
+          "buttons": [
+            {
+              "label": "View on GitHub",
+              "href": "https://github.com/udaysecurity/vulnerability-scanner",
+              "external": true
+            },
+            {
+              "label": "Report artifact",
+              "href": "https://github.com/udaysecurity/vulnerability-scanner/blob/main/report.md",
+              "external": true
+            }
+          ],
+          "tags": [ "Python", "Flask", "OWASP Top 10", "XSS", "SQLi", "Security Headers" ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "number": "05",
       "title": "Experience",
       "type": "edu-rows",
       "rows": [
@@ -162,7 +192,7 @@
     },
     {
       "id": "certifications",
-      "number": "05",
+      "number": "06",
       "title": "Certifications",
       "type": "cert-rows",
       "rows": [
@@ -189,36 +219,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "projects",
-      "number": "06",
-      "title": "Projects",
-      "type": "project-rows",
-      "rows": [
-        {
-          "logo": "assets/project-vulnscanner.png",
-          "logo_alt": "Vulnerability Scanner project preview",
-          "mark": "Python",
-          "title": "Vulnerability Scanner",
-          "subtitle": "Python · Flask · BeautifulSoup · OWASP Top 10",
-          "description": "A legal localhost web vulnerability scanner built alongside a deliberately vulnerable Flask lab target. Crawls pages, checks 5 security headers, probes forms for SQL injection and reflected XSS, and writes markdown + JSON reports. Tested against a dark login-page lab clone on 127.0.0.1:5000.",
-          "meta": "2026 · Python 3",
-          "buttons": [
-            {
-              "label": "View on GitHub",
-              "href": "https://github.com/udaysecurity/vulnerability-scanner",
-              "external": true
-            },
-            {
-              "label": "Report artifact",
-              "href": "https://github.com/udaysecurity/vulnerability-scanner/blob/main/report.md",
-              "external": true
-            }
-          ],
-          "tags": [ "Python", "Flask", "OWASP Top 10", "XSS", "SQLi", "Security Headers" ]
-        }
-      ]
     }
   ],
   "contact": {
@@ -231,7 +231,6 @@
         "style": "primary",
         "external": false
       },
-
       {
         "label": "LinkedIn",
         "href": "https://www.linkedin.com/in/uday-sharma-cse",
@@ -273,16 +272,16 @@
       "href": "#education"
     },
     {
+      "label": "Projects",
+      "href": "#projects"
+    },
+    {
       "label": "Experience",
       "href": "#experience"
     },
     {
       "label": "Certifications",
       "href": "#certifications"
-    },
-    {
-      "label": "Projects",
-      "href": "#projects"
     },
     {
       "label": "Contact",
