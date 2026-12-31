@@ -1,4 +1,3 @@
-/* language: css, file: style.css */
 .bg-stage {
     position: fixed;
     inset: 0;
@@ -424,6 +423,7 @@ footer {
         gap: 10px;
     }
 }
+
 .tags {
     display: flex;
     flex-wrap: wrap;

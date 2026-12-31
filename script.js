@@ -1,6 +1,4 @@
-﻿// language: javascript, file: script.js
-
-let data = null;
+﻿let data = null;
 
 window.renderWithData = function (newData) {
     data = newData;

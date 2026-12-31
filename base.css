@@ -1,4 +1,3 @@
-/* language: css, file: base.css */
 @font-face {
     font-family: 'Plex';
     font-weight: 400;
@@ -124,6 +123,7 @@ a {
         .btn.plain:hover {
             border-color: var(--ink);
         }
+
 .tags {
     display: flex;
     flex-wrap: wrap;
