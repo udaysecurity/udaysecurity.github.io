@@ -124,3 +124,16 @@ a {
         .btn.plain:hover {
             border-color: var(--ink);
         }
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--line, #2a2a2a);
+    border-radius: 999px;
+}

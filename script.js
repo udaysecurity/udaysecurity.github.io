@@ -149,6 +149,33 @@ function renderSection(sec) {
         inner = `<div class="rows cert-rows">${rows}</div>`;
     }
 
+    if (sec.type === "project-rows") {
+        const rows = (sec.rows || []).map(r => {
+            const tags = (r.tags || []).map(t =>
+                `<span class="tag mono muted">${escapeHtml(t)}</span>`
+            ).join("");
+            const btns = (r.buttons || []).map(b =>
+                `<a class="btn plain" href="${escapeHtml(b.href)}"${b.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(b.label)}</a>`
+            ).join("");
+            return `
+            <div>
+                <div class="edu-mark">
+                    <img class="edu-logo" src="${escapeHtml(r.logo)}" alt="${escapeHtml(r.logo_alt || "")}" width="40" height="40">
+                    <span class="mono muted">${escapeHtml(r.mark)}</span>
+                </div>
+                <div>
+                    <h3>${escapeHtml(r.title)}</h3>
+                    <p class="muted">${escapeHtml(r.subtitle)}</p>
+                    <p class="muted">${escapeHtml(r.description)}</p>
+                    <p class="mono muted edu-meta">${escapeHtml(r.meta)}</p>
+                    <div class="actions cert-actions">${btns}</div>
+                    <div class="tags">${tags}</div>
+                </div>
+            </div>`;
+        }).join("");
+        inner = `<div class="rows edu-rows project-rows">${rows}</div>`;
+    }
+
     return `
     <section class="block" id="${escapeHtml(sec.id)}">
         <div class="wrap">
